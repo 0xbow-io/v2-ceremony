@@ -8,6 +8,11 @@ export const authOptions: NextAuthOptions = {
     GitHubProvider({
       clientId: env.GITHUB_CLIENT_ID,
       clientSecret: env.GITHUB_CLIENT_SECRET,
+      // GitHub sends an `iss` parameter on the OAuth callback (RFC 9207). Without
+      // a configured issuer, openid-client rejects every sign-in with "issuer
+      // must be configured on the issuer". Same value as GitHub's metadata:
+      // https://github.com/.well-known/oauth-authorization-server/login/oauth
+      issuer: "https://github.com/login/oauth",
       // `gist` lets a contributor publish their own attestation Gist with one
       // click (see utils/attestation, CompleteScreen). It is the only write
       // scope. The token it grants is kept server-side (in the JWT, see the
